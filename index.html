@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>사주금맥 — 내 사주 속에 숨은 금맥을 찾아드립니다</title>
+<meta name="description" content="무료 사주 맛보기와 실제 사주금맥 2027년 신년운세 보고서 샘플 미리보기. 사주금맥 당근 판매페이지로 연결됩니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f1ea; --surface:#fffdf8; --surface2:#efe9db; --ink:#23203a; --muted:#6d6884;
+  --navy:#1c1a3e; --navy2:#262257; --gold:#c9972f; --gold2:#e8c268; --line:#e3dcc9;
+  --accent:#b7791f; --chip:#f3ead2; --shadow:0 10px 30px rgba(28,26,62,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121126; --surface:#1d1b3d; --surface2:#262257; --ink:#f2eedd; --muted:#b3aed0;
+    --line:#37336b; --chip:#2c2960; --shadow:0 10px 30px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.6;padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:860px){body{padding-bottom:0}}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.serif{font-family:"Noto Serif KR",serif}
+
+/* 상단 바 */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;min-height:58px}
+.brand{font-family:"Noto Serif KR",serif;font-weight:900;font-size:21px;letter-spacing:.02em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 2px 10px rgba(28,26,62,.25)}
+.brand .gold{color:var(--gold)}
+.brand small{display:block;font-family:inherit;font-size:10px;font-weight:600;letter-spacing:.28em;color:var(--muted)}
+.nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:10px 10px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--ink)}
+.nav a.cta{background:var(--navy);color:#f5e9c8;padding:10px 16px;border-radius:999px}
+@media(max-width:640px){.nav a:not(.cta){display:none}}
+
+/* 히어로 */
+.hero{margin-top:18px;border-radius:26px;overflow:hidden;position:relative;color:#f7efda;
+  background:var(--navy);box-shadow:var(--shadow)}
+.hero img.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center}
+.hero img.logo{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin-bottom:18px;
+  box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 3px rgba(232,194,104,.55)}
+@media(max-width:640px){.hero img.logo{width:78px;height:78px;margin-bottom:14px}}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,16,48,.92) 0%,rgba(18,16,48,.72) 46%,rgba(18,16,48,.08) 78%)}
+.hero .inner{position:relative;padding:52px 30px 46px;max-width:620px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--gold2)}
+.hero h1{font-family:"Noto Serif KR",serif;font-size:clamp(30px,6vw,48px);line-height:1.28;margin:14px 0 14px;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{margin:0 0 24px;color:#e6dfc9;font-size:16px;max-width:30em}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
+  padding:13px 22px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.gold{background:linear-gradient(135deg,#e8c268,#c9972f);color:#2a1f05}
+.btn.ghost{background:rgba(255,255,255,.08);color:#f7efda;border-color:rgba(247,239,218,.45)}
+.btn.navy{background:var(--navy);color:#f5e9c8}
+.btn.line{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.hero .meta{margin-top:20px;font-size:13px;color:#cfc7ab;display:flex;flex-wrap:wrap;gap:6px 16px}
+@media(max-width:640px){.hero .inner{padding:38px 22px 34px}.hero .veil{background:linear-gradient(180deg,rgba(18,16,48,.88),rgba(18,16,48,.55) 70%,rgba(18,16,48,.25))}}
+
+/* 가격 카드 */
+.price-sec{margin-top:36px}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.price-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:26px 20px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.price-card.featured{background:var(--navy);color:#f7efda;border:2px solid var(--gold)}
+.price-badge{position:absolute;top:-13px;left:18px;background:linear-gradient(135deg,#e8c268,#c9972f);
+  color:#2a1f05;font-size:12px;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:4px 13px}
+.price-card h3{font-family:"Noto Serif KR",serif;font-size:20px;margin:0 0 6px;line-height:1.35}
+.price-card .desc{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;flex:1}
+.price-card.featured .desc{color:#ddd4ba}
+.price{font-family:"Noto Serif KR",serif;font-weight:900;letter-spacing:-.01em;
+  font-size:clamp(20px,5.2vw,34px);line-height:1.2;margin:16px 0 16px;white-space:nowrap}
+.price .won{font-size:.55em;font-weight:700;margin-left:2px}
+.price-card.featured .price{color:var(--gold2)}
+.price-card .btn{width:100%;min-height:50px}
+.price-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn.kakao{background:#fee500;color:#191919;border-color:#fee500}
+.price-actions .note{margin:0}
+@media(max-width:640px){
+  .price-grid{gap:8px}
+  .price-card{padding:20px 10px 14px;border-radius:16px}
+  .price-badge{left:10px;font-size:11px;padding:3px 10px}
+  .price-card h3{font-size:15px}
+  .price-card .desc{font-size:12px;line-height:1.45}
+  .price{margin:12px 0 12px}
+  .price-card .btn{min-height:46px;padding:10px 4px;font-size:13.5px}
+  .price-actions .btn{flex:1}
+}
+
+/* 섹션 */
+section{margin-top:52px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head h2{font-family:"Noto Serif KR",serif;font-size:clamp(23px,4vw,30px);margin:0;font-weight:900}
+.sec-head p{margin:0;color:var(--muted);font-size:14px}
+
+/* 이야기 카드 (사주만세식 카드 그리드 참고) */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.cards{grid-template-columns:1fr 1fr;gap:10px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 18px;
+  text-decoration:none;display:block;box-shadow:var(--shadow);min-height:44px}
+.card .hanja{font-family:"Noto Serif KR",serif;font-size:30px;font-weight:900;color:var(--gold);line-height:1}
+.card .tag{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent);margin-top:14px}
+.card h3{margin:4px 0 6px;font-size:17px;line-height:1.4}
+.card p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+
+/* 맛보기 */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  padding:30px 26px}
+@media(max-width:640px){.panel{padding:24px 18px}}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.formgrid{grid-template-columns:1fr}}
+.field label{display:block;font-size:13px;font-weight:800;margin-bottom:8px}
+.field label span{color:var(--muted);font-weight:600}
+.field input,.field select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:13px;
+  background:var(--bg);color:var(--ink);padding:12px 14px;font-size:16px;font-family:inherit}
+.ymd{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:52px;border-radius:13px;border:1px solid var(--line);background:var(--bg);
+  color:var(--muted);font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--navy);color:#f5e9c8;border-color:var(--navy)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.err{display:none;margin-top:14px;background:#fbeae6;color:#9c3418;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:700}
+@media(prefers-color-scheme:dark){.err{background:#4a241c;color:#f3b8a4}}
+.bigbtn{width:100%;margin-top:20px;min-height:56px;font-size:17px}
+
+.result{display:none;margin-top:28px;border-top:1px dashed var(--line);padding-top:26px}
+.result.show{display:block}
+.result h3{font-family:"Noto Serif KR",serif;font-size:22px;margin:0 0 4px}
+.result .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pillar{background:var(--surface2);border-radius:16px;padding:16px 6px;text-align:center}
+.pillar .pl{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.pillar .ch{font-family:"Noto Serif KR",serif;font-size:clamp(26px,6vw,36px);font-weight:900;line-height:1.25}
+.pillar .ko{font-size:13px;color:var(--muted);font-weight:700}
+.pillar.day{outline:2px solid var(--gold);background:var(--chip)}
+.ohaeng{margin-top:20px;display:grid;gap:8px}
+.oh{display:grid;grid-template-columns:52px 1fr 30px;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.oh .bar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.oh .fill{height:100%;border-radius:99px}
+.taste{margin-top:22px;display:grid;gap:12px}
+.taste .t{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.taste .t b{display:block;margin-bottom:4px}
+.taste .t p{margin:0;color:var(--muted);font-size:14.5px}
+.lock{margin-top:16px;border-radius:16px;padding:18px;background:var(--navy);color:#f2e9d2}
+.lock b{color:var(--gold2)}
+.lock p{margin:6px 0 14px;font-size:14.5px;color:#ddd4ba}
+.lock-list{list-style:none;margin:14px 0 12px;padding:0;display:grid;gap:8px}
+.lock-list li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(232,194,104,.35);border-radius:12px;padding:12px 14px;
+  font-weight:800;font-size:15px;line-height:1.4}
+.lock-list svg{flex:none;color:var(--gold2)}
+.lock-list .lock-tag{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--gold2);
+  letter-spacing:.04em;white-space:nowrap}
+
+/* 생년정보 없이 보는 샘플 분석 */
+.sample-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border:1px dashed var(--gold);
+  background:var(--chip);border-radius:18px;padding:18px 20px;margin-bottom:24px}
+.sample-cta .sc-text{flex:1;min-width:220px}
+.sample-cta b{font-family:"Noto Serif KR",serif;font-size:18px;display:block;margin-bottom:2px}
+.sample-cta p{margin:0;color:var(--muted);font-size:14px}
+.sample-cta .btn{white-space:nowrap}
+.sample-badge{display:inline-block;background:var(--gold);color:#2a1f05;font-size:12px;font-weight:800;
+  letter-spacing:.06em;border-radius:999px;padding:3px 11px;margin-bottom:8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.duo{grid-template-columns:1fr}}
+.month-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.month-table th{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.06em;
+  padding:8px 8px;border-bottom:2px solid var(--line)}
+.month-table td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.month-table td.ganji{font-family:"Noto Serif KR",serif;font-weight:900;font-size:15px;white-space:nowrap}
+.month-table td.sipseong{font-weight:800;white-space:nowrap}
+.month-table td.kw{color:var(--muted)}
+.month-table tr.now td{background:var(--chip)}
+.sheet-note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.report-cover{background:var(--navy);color:#f2e9d2;border-radius:18px;padding:24px 20px;text-align:center;margin-bottom:18px}
+.report-cover .rc-top{font-size:12px;letter-spacing:.34em;color:var(--gold2);font-weight:800}
+.report-cover .rc-brand{font-family:"Noto Serif KR",serif;font-size:clamp(24px,6vw,34px);font-weight:900;margin:8px 0 4px}
+.report-cover .rc-brand span{color:var(--gold2)}
+.report-cover .rc-sub{font-size:14px;color:#ddd4ba;margin:0}
+.won-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+.won-table th,.won-table td{border:1px solid var(--line);padding:9px 6px;text-align:center;vertical-align:middle}
+.won-table th{background:var(--surface2);font-size:12.5px}
+.won-table td.rowlab{background:var(--surface2);font-weight:800;font-size:12px;white-space:nowrap}
+.won-table .big{font-family:"Noto Serif KR",serif;font-size:19px;font-weight:900;display:block;line-height:1.3}
+.won-table .small{color:var(--muted);font-size:12px}
+.won-table td.daycol,.won-table th.daycol{background:var(--chip)}
+.toc-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:13.5px;margin:10px 0 0;padding:0;list-style:none}
+@media(max-width:640px){.toc-mini{grid-template-columns:1fr}}
+.toc-mini li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 0}
+.toc-mini li span{color:var(--accent);font-weight:800;font-size:12px;white-space:nowrap}
+.luck{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:640px){.luck{grid-template-columns:1fr 1fr 1fr;gap:8px}}
+.luck div{background:var(--chip);border-radius:14px;padding:12px 8px;text-align:center}
+.luck b{display:block;font-family:"Noto Serif KR",serif;font-size:16px}
+.luck span{font-size:12px;color:var(--muted);font-weight:700}
+
+/* 재물·건강·소원성취 부적 */
+.bujeok{border-radius:26px;overflow:hidden;position:relative;color:#f7efda;background:var(--navy);
+  box-shadow:var(--shadow);padding:34px 30px}
+.bujeok-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:34px;align-items:center}
+@media(max-width:760px){.bujeok{padding:28px 20px}.bujeok-grid{grid-template-columns:1fr;gap:24px}}
+.bujeok-fig{position:relative;margin:0 auto;width:100%;max-width:340px;border-radius:20px;overflow:hidden;
+  border:1px solid rgba(232,194,104,.55);box-shadow:0 22px 48px rgba(0,0,0,.5);background:#191408}
+.bujeok-fig img{display:block;width:100%;height:auto;filter:blur(3.5px) brightness(.92) saturate(1.08);
+  transform:scale(1.03);transition:filter .9s ease,transform .9s ease}
+.bujeok.unlocked .bujeok-fig img{filter:none;transform:none}
+.bujeok-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  gap:10px;text-align:center;padding:20px 20px 30px;transition:opacity .6s ease;
+  background:linear-gradient(180deg,transparent 62%,rgba(12,9,2,.42) 82%,rgba(12,9,2,.74))}
+.bujeok.unlocked .bujeok-lock{opacity:0;pointer-events:none}
+.bujeok-lock .ring{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(18,16,48,.72);border:1px solid rgba(232,194,104,.7);color:var(--gold2)}
+.bujeok-lock b{font-family:"Noto Serif KR",serif;font-size:19px;line-height:1.45;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.bujeok-lock span{font-size:13.5px;color:#e6dfc9;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+@media(prefers-reduced-motion:reduce){.bujeok-fig img,.bujeok-lock{transition:none}}
+.bujeok-copy .eyebrow{margin:0}
+.bujeok-copy h2{font-family:"Noto Serif KR",serif;font-size:clamp(24px,4.5vw,32px);margin:10px 0 12px;line-height:1.35}
+.bujeok-copy h2 em{font-style:normal;color:var(--gold2)}
+.bujeok-copy>p{margin:0 0 18px;color:#e6dfc9;max-width:32em}
+.bujeok-steps{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px;font-size:14.5px;color:#ddd4ba}
+.bujeok-steps li{display:flex;gap:10px;align-items:baseline}
+.bujeok-steps .n{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(232,194,104,.65);
+  color:var(--gold2);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;
+  transform:translateY(4px)}
+.bujeok.unlocked .bujeok-steps .n{background:var(--gold);color:#2a1f05;border-color:var(--gold)}
+.bujeok-status{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.04em;border-radius:999px;
+  padding:5px 13px;background:rgba(255,255,255,.1);border:1px solid rgba(247,239,218,.35);color:#e6dfc9;margin-bottom:16px}
+.bujeok.unlocked .bujeok-status{background:var(--gold);border-color:var(--gold);color:#2a1f05}
+.btn.disabled{opacity:.45;pointer-events:none}
+.bujeok .fine{margin:16px 0 0;font-size:12.5px;color:#b9b093;max-width:34em}
+.bujeok-steps b{color:#f7efda}
+.bujeok-steps .step-btn{min-height:44px;padding:9px 16px;font-size:14px;margin-top:8px}
+.bujeok-steps .kw{display:inline-block;background:rgba(232,194,104,.16);border:1px solid rgba(232,194,104,.55);
+  color:var(--gold2);font-weight:800;border-radius:8px;padding:0 8px}
+.bujeok-steps .copy-msg{margin-left:8px;font-size:13px;color:var(--gold2);font-weight:700}
+.bujeok-steps button.step-btn{font-family:inherit}
+.bujeok-steps button.step-btn:disabled{opacity:.55;cursor:default}
+
+/* 샘플 미리보기 */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--muted);font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--navy);color:#f5e9c8;border-color:var(--navy)}
+.sample{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;align-items:start}
+@media(max-width:900px){.sample{grid-template-columns:1fr}}
+.page-stack{display:flex;gap:12px;justify-content:center;align-items:flex-start}
+.page-stack figure{margin:0;flex:1;max-width:400px;min-width:0}
+.page-stack.dual figure{max-width:320px}
+.page-stack img{width:100%;height:auto;display:block;border:1px solid #e3d3ae;border-radius:6px;
+  box-shadow:0 18px 40px rgba(28,26,62,.18);background:#fdf9ee}
+.page-cap{margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.page-cap b{color:var(--accent)}
+@media(max-width:560px){
+  .page-stack.dual{flex-direction:column;align-items:center}
+  .page-stack.dual figure{max-width:400px;width:100%}
+}
+.sample-copy h3{font-family:"Noto Serif KR",serif;font-size:21px;margin:2px 0 8px}
+.sample-copy p{color:var(--muted);margin:0 0 14px}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.toc li{display:flex;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.toc li b{color:var(--gold);font-family:"Noto Serif KR",serif;min-width:26px}
+.toc li span{color:var(--muted);font-size:13.5px;margin-left:auto;text-align:right}
+
+/* 포함/대상 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.box h3{margin:0 0 12px;font-family:"Noto Serif KR",serif;font-size:19px}
+.box ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.box li{padding-left:24px;position:relative;font-size:15px}
+.box li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:13px;top:3px}
+.box li span{color:var(--muted);font-size:13.5px;display:block}
+
+/* 최종 CTA */
+.final{margin-top:56px;border-radius:26px;overflow:hidden;position:relative;color:#f7efda;background:var(--navy)}
+.final img.final-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 70%;opacity:.55}
+.final img.logo{width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 16px;
+  box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 3px rgba(232,194,104,.55)}
+.report-cover img.logo{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;
+  box-shadow:0 0 0 3px rgba(232,194,104,.55)}
+.final .inner{position:relative;padding:44px 30px;text-align:center}
+.final h2{font-family:"Noto Serif KR",serif;font-size:clamp(24px,5vw,34px);margin:0 0 10px}
+.final p{color:#e2d9bf;margin:0 auto 22px;max-width:34em}
+.final .btnrow{justify-content:center}
+
+footer{margin-top:44px;padding:26px 0 10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
+footer a{font-weight:700;padding:8px 0;display:inline-block;min-height:36px}
+
+/* 모바일 하단 고정 CTA */
+.stickybar{display:none}
+@media(max-width:859px){
+  .stickybar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line)}
+  .stickybar .btn{flex:1;min-height:52px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.jpg" alt="사주금맥 로고"><span>사주<span class="gold">금맥</span><small>SAJU GEUMMAEG</small></span></a>
+    <nav class="nav">
+      <a href="#price">가격</a>
+      <a href="#taste">무료 맛보기</a>
+      <a href="#bujeok">부적 받기</a>
+      <a href="#sample">샘플 미리보기</a>
+      <a class="cta" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">당근에서 보기</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- 히어로 -->
+  <div class="hero">
+    <img class="hero-bg" src="assets/hero-bg.webp" alt="밤 산자락을 따라 금빛 물줄기가 흐르는 한옥 풍경 일러스트">
+    <div class="veil"></div>
+    <div class="inner">
+      <img class="logo" src="assets/logo.jpg" alt="사주금맥 로고 — 금빛 테두리 안에 녹색 복주머니와 금괴">
+      <div class="eyebrow">재물운 · 사주 분석지</div>
+      <h1>내 사주 속에 숨은<br><em>금맥</em>을 찾아드립니다</h1>
+      <p>단순한 몇 줄 풀이가 아닙니다. 생년월일시를 실제로 계산한 원국부터 재물운의 흐름까지, 최대 127페이지 소장용 PDF 사주 분석지로 받아보세요. 먼저 무료로 맛부터 보세요.</p>
+      <div class="btnrow">
+        <a class="btn gold" href="#taste">무료 사주 맛보기</a>
+        <a class="btn ghost" href="#sample">샘플 미리보기</a>
+      </div>
+      <div class="meta"><span>가입·결제 없이 맛보기</span><span>스레드 팔로우+댓글 ‘금맥’이면 재물·건강·소원성취 부적 다운로드</span><span>입력 정보는 이 브라우저에서만 계산</span><span>원주 무실동 · 연중무휴</span></div>
+    </div>
+  </div>
+
+  <!-- 가격 -->
+  <section class="price-sec" id="price" aria-label="분석지 가격">
+    <div class="sec-head"><h2>분석지 가격</h2><p>신청은 당근 판매페이지에서, 궁금한 점은 오픈카카오로</p></div>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>2027 신년운세</h3>
+        <p class="desc">2027년 한 해 총운과 운세 성적표, 열두 달 흐름까지 담은 신년운세 보고서</p>
+        <div class="price">8,900<span class="won">원</span></div>
+        <a class="btn navy" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">신청하기</a>
+      </div>
+      <div class="price-card featured">
+        <span class="price-badge">대표</span>
+        <h3>재물운 분석</h3>
+        <p class="desc">돈이 들어오는 방식과 새는 자리, 내 금맥이 열리는 시기를 파헤치는 재물운 분석지</p>
+        <div class="price">12,900<span class="won">원</span></div>
+        <a class="btn gold" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">신청하기</a>
+      </div>
+      <div class="price-card">
+        <h3>상세사주</h3>
+        <p class="desc">원국부터 대운·세운, 분야별 운세까지 최대 127페이지 종합 분석지</p>
+        <div class="price">18,900<span class="won">원</span></div>
+        <a class="btn navy" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">신청하기</a>
+      </div>
+    </div>
+    <div class="price-actions">
+      <a class="btn kakao" href="https://open.kakao.com/o/scRHDi2i" target="_blank" rel="noopener">카카오 오픈채팅으로 문의하기</a>
+      <p class="note">어떤 분석지가 맞을지 모르겠다면 오픈카카오로 먼저 물어보세요.</p>
+    </div>
+  </section>
+
+  <!-- 이야기 카드 -->
+  <section aria-label="지금 궁금한 이야기">
+    <div class="sec-head"><h2>지금 궁금한 이야기</h2><p>궁금한 것부터 골라보세요</p></div>
+    <div class="cards">
+      <a class="card" href="#taste">
+        <div class="hanja">財</div><div class="tag">재물운 맛보기</div>
+        <h3>내 사주의 돈 그릇은<br>어떤 모양일까?</h3>
+        <p>생년월일만 넣으면 원국과 재성의 자리부터 무료로 보여드립니다.</p>
+      </a>
+      <a class="card" href="#sample">
+        <div class="hanja">冊</div><div class="tag">분석지 미리보기</div>
+        <h3>실제 보고서에는<br>뭐가 들어 있을까?</h3>
+        <p>전 53쪽 신년운세 보고서의 표지·오행·능력치·운세 성적표·열두 달 한눈에, 실제 샘플 페이지를 살펴보세요.</p>
+      </a>
+      <a class="card" href="#taste">
+        <div class="hanja">五行</div><div class="tag">오행 균형</div>
+        <h3>나는 어떤 기운을<br>타고났을까?</h3>
+        <p>목·화·토·금·수 다섯 기운 중 내게 강한 것과 부족한 것을 확인하세요.</p>
+      </a>
+      <a class="card" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">
+        <div class="hanja">金脈</div><div class="tag">사주금맥 본편</div>
+        <h3>내 금맥, 제대로<br>캐보고 싶다면</h3>
+        <p>당근 판매페이지에서 프리미엄 종합 사주를 신청할 수 있습니다.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- 무료 맛보기 -->
+  <section id="taste">
+    <div class="sec-head"><h2>무료 사주 맛보기</h2><p>생년정보 없이 샘플부터 봐도 됩니다</p></div>
+    <div class="panel">
+      <div class="sample-cta">
+        <div class="sc-text">
+          <b>입력 없이, 분석지 샘플 먼저 보기</b>
+          <p>버튼을 누른 지금 이 시각의 만세력으로 원국을 세워, 실제 신년운세 보고서 양식(원국 표·운세 성적표·열두 달 한눈에·분야별 운세·개운 카드)으로 바로 보여드립니다. 재물·건강·소원성취 부적은 아래 ‘부적 받기’에서 스레드 팔로우+댓글 ‘금맥’으로 받으실 수 있어요.</p>
+        </div>
+        <button class="btn navy" type="button" id="sampleBtn">무료 사주분석 샘플 보기</button>
+      </div>
+      <form id="tasteForm" novalidate>
+        <div class="formgrid">
+          <div class="field">
+            <label for="name">이름 <span>(별명도 괜찮아요)</span></label>
+            <input id="name" type="text" placeholder="결과에 표시할 이름" autocomplete="off" maxlength="12">
+          </div>
+          <div class="field">
+            <label>성별 <span>(선택)</span></label>
+            <div class="seg" id="genderSeg">
+              <button type="button" data-v="여성">여성</button>
+              <button type="button" data-v="남성">남성</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>양력 생년월일</label>
+            <div class="ymd">
+              <input id="yy" type="number" inputmode="numeric" placeholder="YYYY" min="1900" max="2100" aria-label="태어난 해">
+              <input id="mm" type="number" inputmode="numeric" placeholder="MM" min="1" max="12" aria-label="태어난 달">
+              <input id="dd" type="number" inputmode="numeric" placeholder="DD" min="1" max="31" aria-label="태어난 날">
+            </div>
+            <div class="note">음력 생일이면 양력으로 바꿔서 넣어주세요.</div>
+          </div>
+          <div class="field">
+            <label for="hour">태어난 시</label>
+            <select id="hour">
+              <option value="-1">태어난 시간을 몰라요</option>
+              <option value="0">자시 · 23:30–01:29</option>
+              <option value="1">축시 · 01:30–03:29</option>
+              <option value="2">인시 · 03:30–05:29</option>
+              <option value="3">묘시 · 05:30–07:29</option>
+              <option value="4">진시 · 07:30–09:29</option>
+              <option value="5">사시 · 09:30–11:29</option>
+              <option value="6">오시 · 11:30–13:29</option>
+              <option value="7">미시 · 13:30–15:29</option>
+              <option value="8">신시 · 15:30–17:29</option>
+              <option value="9">유시 · 17:30–19:29</option>
+              <option value="10">술시 · 19:30–21:29</option>
+              <option value="11">해시 · 21:30–23:29</option>
+            </select>
+            <div class="note">모르면 비워두셔도 원국 세 기둥은 볼 수 있어요.</div>
+          </div>
+        </div>
+        <div class="err" id="err"></div>
+        <button class="btn gold bigbtn" type="submit">내 사주 무료로 보기</button>
+        <div class="note" style="text-align:center;margin-top:12px">입력한 정보는 서버로 보내지 않고 이 브라우저에서만 계산합니다.<br>만세력 기준: 입춘 기준 년주 · 절기 기준 월주 · 60갑자 일주</div>
+      </form>
+
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 재물·건강·소원성취 부적 -->
+  <section id="bujeok" aria-label="재물·건강·소원성취 부적">
+    <div class="bujeok" id="bujeokBox">
+      <div class="bujeok-grid">
+        <figure class="bujeok-fig">
+          <img src="assets/bujeok.jpg" alt="황금빛 재신강림부 부적 — 재물·건강운·소원성취 문구가 새겨진 부적 이미지" loading="lazy">
+          <div class="bujeok-lock" id="bujeokLock">
+            <span class="ring" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <b>팔로우+댓글 금맥이면<br>부적이 열려요</b>
+            <span>스레드 @sajugeummaeg 팔로우하고<br>재물운 글에 댓글로 ‘금맥’을 남겨 주세요</span>
+          </div>
+        </figure>
+        <div class="bujeok-copy">
+          <p class="eyebrow">스레드 팔로우+댓글 ‘금맥’이면 드리는 선물</p>
+          <h2>재물·건강·소원성취<br><em>부적</em>을 받아 가세요</h2>
+          <p>황금빛 재신강림부(財神降臨符)에 건강운과 소원성취의 바람을 담은 부적 이미지입니다. 스레드 @sajugeummaeg를 팔로우하고 재물운 글에 댓글로 ‘금맥’을 남기신 분께 내려받아 휴대폰 배경화면으로 간직하실 수 있게 열어드립니다.</p>
+          <span class="bujeok-status" id="bujeokStatus" aria-live="polite">아직 잠겨 있어요 · 팔로우+댓글 금맥이면 부적이 열려요</span>
+          <ol class="bujeok-steps">
+            <li><span class="n">1</span><div><b>스레드 팔로우하기</b><br>
+              <a class="btn ghost step-btn" href="https://www.threads.com/@sajugeummaeg" target="_blank" rel="noopener">스레드 @sajugeummaeg 팔로우하러 가기 ↗</a></div></li>
+            <li><span class="n">2</span><div><b>재물운 글에 댓글로 <span class="kw">금맥</span> 남기기</b><br>
+              팔로우한 뒤, 사주금맥 재물운 글에 댓글로 ‘금맥’이라고 남겨 주세요.<br>
+              <button class="btn ghost step-btn" type="button" id="bujeokCopyKw">‘금맥’ 복사</button><span class="copy-msg" id="bujeokCopyMsg" aria-live="polite"></span></div></li>
+            <li><span class="n">3</span><div><b>여기로 돌아와 확인하기</b><br>
+              팔로우와 댓글을 마치셨다면 아래 버튼을 눌러 주세요. 부적 잠금이 풀려 다운로드할 수 있습니다.<br>
+              <button class="btn ghost step-btn" type="button" id="bujeokConfirm">팔로우하고 댓글 남겼어요</button></div></li>
+          </ol>
+          <div class="btnrow">
+            <a class="btn gold disabled" id="bujeokDownload" href="#bujeok" aria-disabled="true" tabindex="-1">부적 이미지 다운로드</a>
+          </div>
+          <p class="fine">부적 이미지는 재물·건강·소원성취를 바라는 마음을 다잡는 상징으로 전해드리는 것으로, 효능이나 결과를 보장하지 않습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 샘플 미리보기 -->
+  <section id="sample">
+    <div class="sec-head"><h2>사주금맥 샘플 미리보기</h2><p>실제 제작된 2027년 신년운세 보고서(전 53쪽)의 대표 페이지 4장입니다</p></div>
+    <div class="panel">
+      <div class="tabs" id="sampleTabs" role="tablist"></div>
+      <p class="note" style="margin:0 0 18px">아래 이미지는 실제 샘플 보고서 페이지이며, 이름과 생년 정보는 ‘샘플 님’으로 가렸습니다. 점수와 해석은 샘플 원국 기준입니다.</p>
+      <div class="sample">
+        <div>
+          <div class="page-stack" id="samplePage"></div>
+          <p class="page-cap" id="sampleCap"></p>
+        </div>
+        <div class="sample-copy">
+          <h3 id="sampleTitle"></h3>
+          <p id="sampleDesc"></p>
+          <ul class="toc" id="tocList"></ul>
+          <div class="btnrow" style="margin-top:20px">
+            <a class="btn navy" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">당근 판매페이지에서 신청하기</a>
+            <a class="btn line" href="https://open.kakao.com/o/scRHDi2i" target="_blank" rel="noopener">오픈카카오로 빠른 문의</a>
+          </div>
+          <div class="note">가격은 위 가격표에서, 신청은 당근 판매페이지에서 하실 수 있습니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 포함 / 대상 -->
+  <section>
+    <div class="sec-head"><h2>이런 분께 권합니다</h2></div>
+    <div class="two">
+      <div class="box">
+        <h3>분석지에 담기는 것</h3>
+        <ul>
+          <li>사주 원국과 오행 균형<span>타고난 기운의 강약과 부족한 기운</span></li>
+          <li>재물운 심층 분석<span>돈이 들어오는 방식, 새는 자리, 지키는 법</span></li>
+          <li>직업·사업운과 적성<span>내 기운과 맞는 일의 방향</span></li>
+          <li>대운·세운의 흐름<span>앞으로의 시기별 운의 방향</span></li>
+          <li>개운법과 실천 조언<span>일상에서 바로 쓸 수 있는 보완 방법</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>이런 고민이 있다면</h3>
+        <ul>
+          <li>열심히 버는데 왜 돈이 모이지 않을까</li>
+          <li>이직·창업, 지금이 맞는 시기일까</li>
+          <li>내 사주에 재물복이 있기는 한 걸까</li>
+          <li>2027년, 무엇을 준비해야 할까</li>
+          <li>몇 줄짜리 운세 말고 제대로 된 분석지를 소장하고 싶다</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 최종 CTA -->
+  <div class="final">
+    <img class="final-bg" src="assets/hero-bg.webp" alt="">
+    <div class="inner">
+      <img class="logo" src="assets/logo.jpg" alt="사주금맥 로고">
+      <h2>맛보기는 여기까지.<br>금맥은 본편에서 캐드립니다.</h2>
+      <p>무료 맛보기에서 본 원국은 시작일 뿐입니다. 최대 127페이지 분석지에서 재물운의 흐름과 시기를 끝까지 파헤쳐 드립니다.</p>
+      <div class="btnrow">
+        <a class="btn gold" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">당근에서 사주금맥 보기</a>
+        <a class="btn ghost" href="https://open.kakao.com/o/scRHDi2i" target="_blank" rel="noopener">오픈카카오 문의</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="links">
+      <a href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">당근 · 사주금맥</a>
+      <a href="https://www.threads.com/@sajugeummaeg" target="_blank" rel="noopener">Threads @sajugeummaeg</a>
+      <a href="https://open.kakao.com/o/scRHDi2i" target="_blank" rel="noopener">오픈카카오 문의</a>
+    </div>
+    <p>사주금맥 · 강원특별자치도 원주시 무실동 · 연중무휴</p>
+    <p>이 페이지의 무료 맛보기는 생년월일시를 바탕으로 계산한 명리 풀이로, 미래를 확정하거나 결과를 보장하지 않으며 의료·법률·투자 등 중요한 결정을 대신하지 않습니다. 절기 경계에 가까운 출생은 본편 분석에서 정밀하게 다시 계산합니다.</p>
+  </footer>
+</main>
+
+<div class="stickybar">
+  <a class="btn line" href="#taste" style="background:var(--surface)">무료 맛보기</a>
+  <a class="btn gold" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">당근 판매페이지</a>
+</div>
+
+<script>
+var DAANGN = "https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share";
+var STEMS = ["갑","을","병","정","무","기","경","신","임","계"];
+var STEMS_H = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+var BRANCHES = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+var BRANCHES_H = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+var STEM_EL = [0,0,1,1,2,2,3,3,4,4];            // 목화토금수
+var BRANCH_EL = [4,2,0,0,2,1,1,2,3,3,2,4];
+var EL = ["목(木)","화(火)","토(土)","금(金)","수(水)"];
+var EL_COLOR = ["#3e8e5a","#d2543a","#c9972f","#9a93ad","#3a6ea8"];
+var DAY_DESC = [
+  "큰 나무처럼 곧게 뻗는 기운입니다. 방향이 정해지면 밀고 나가는 힘이 강하고, 돈도 '키워서 거두는' 방식과 잘 맞습니다.",
+  "덩굴과 풀처럼 유연하게 뻗는 기운입니다. 사람과 기회를 타고 번지는 재물운이라, 관계가 곧 자산이 됩니다.",
+  "태양처럼 밝게 비추는 기운입니다. 드러나고 알려질수록 돈이 따라오는 구조라, 이름을 알리는 일이 곧 재물운입니다.",
+  "촛불처럼 은은하게 밝히는 기운입니다. 섬세한 감각과 전문성으로 조용히, 그러나 꾸준히 쌓는 재물운입니다.",
+  "큰 산처럼 묵직한 기운입니다. 한자리에 뿌리내리고 신용으로 쌓는 돈이 가장 오래 남습니다.",
+  "논밭처럼 기르는 기운입니다. 꾸준히 가꾸고 관리할수록 결실이 커지는, 저축과 운영에 강한 재물운입니다.",
+  "원석과 쇠처럼 단단한 기운입니다. 결단과 실행으로 끊고 맺을 때 돈의 흐름이 열립니다.",
+  "보석처럼 다듬어진 기운입니다. 완성도와 안목이 돈이 되는 구조라, 전문 분야를 깊게 파는 것이 유리합니다.",
+  "큰 강처럼 흐르는 기운입니다. 흐름을 읽고 움직일 때 재물이 커지며, 한곳에 고이면 답답해집니다.",
+  "이슬과 샘물처럼 스며드는 기운입니다. 조용히 모으고 지혜롭게 굴리는 재물운이라, 정보가 곧 돈입니다."
+];
+
+var gender = "";
+document.getElementById("genderSeg").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  gender = (gender === b.dataset.v) ? "" : b.dataset.v;
+  this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x.dataset.v === gender); });
+});
+
+function jdn(y,m,d){
+  var a = Math.floor((14-m)/12), y2 = y+4800-a, m2 = m+12*a-3;
+  return d + Math.floor((153*m2+2)/5) + 365*y2 + Math.floor(y2/4) - Math.floor(y2/100) + Math.floor(y2/400) - 32045;
+}
+/* 절기 근사일: [월, 일, 월지 인덱스] 소한 축월부터 달 순서대로 */
+var JEOLGI = [[1,6,1],[2,4,2],[3,6,3],[4,5,4],[5,6,5],[6,6,6],[7,7,7],[8,8,8],[9,8,9],[10,8,10],[11,7,11],[12,7,0]];
+function monthBranch(m,d){
+  var cur = 0; /* 소한 전(1월 초)이면 전해 대설부터 이어진 자월 */
+  for(var i=0;i<JEOLGI.length;i++){
+    var jm=JEOLGI[i][0], jd=JEOLGI[i][1];
+    if(m>jm || (m===jm && d>=jd)) cur = JEOLGI[i][2];
+  }
+  return cur;
+}
+
+function calc(y,m,d,hourBranch){
+  var effYear = (m<2 || (m===2 && d<4)) ? y-1 : y;      /* 입춘 기준 */
+  var yearIdx = ((effYear-4)%60+60)%60;
+  var yStem = yearIdx%10, yBranch = yearIdx%12;
+  var mBranch = monthBranch(m,d);
+  var mOffset = ((mBranch-2)%12+12)%12;                  /* 인월=0 */
+  var mStem = ((yStem%5)*2 + 2 + mOffset)%10;            /* 오호둔 */
+  var dayIdx = ((jdn(y,m,d)+49)%60+60)%60;
+  var dStem = dayIdx%10, dBranch = dayIdx%12;
+  var pillars = [
+    {label:"년주", stem:yStem, branch:yBranch},
+    {label:"월주", stem:mStem, branch:mBranch},
+    {label:"일주", stem:dStem, branch:dBranch}
+  ];
+  if(hourBranch>=0){
+    var hStem = ((dStem%5)*2 + hourBranch)%10;           /* 오자둔 */
+    pillars.push({label:"시주", stem:hStem, branch:hourBranch});
+  }
+  return {pillars:pillars, dStem:dStem};
+}
+
+var EL_STRONG = [
+  "뻗어나가고 키우는 힘이 강합니다. 시작과 확장에서 성과가 나는 구조입니다.",
+  "드러나고 알려지는 힘이 강합니다. 표현과 노출이 곧 기회가 되는 구조입니다.",
+  "버티고 쌓는 힘이 강합니다. 신용과 꾸준함으로 자리를 잡는 구조입니다.",
+  "끊고 맺는 결단의 힘이 강합니다. 정리와 실행에서 성과가 나는 구조입니다.",
+  "흐름을 읽는 지혜의 힘이 강합니다. 정보와 유연함이 무기가 되는 구조입니다."
+];
+var EL_WEAK = [
+  "시작의 추진력이 약해질 수 있어, 작은 시작을 습관으로 만드는 보완이 필요합니다.",
+  "드러내는 힘이 약해질 수 있어, 성과를 알리는 자리를 의식적으로 만드는 보완이 필요합니다.",
+  "버티는 힘이 약해질 수 있어, 규칙과 저축처럼 틀을 만드는 보완이 필요합니다.",
+  "마무리와 결단이 약해질 수 있어, 기한을 정해 끊어주는 보완이 필요합니다.",
+  "쉬고 채우는 힘이 약해질 수 있어, 정보 수집과 휴식의 시간을 확보하는 보완이 필요합니다."
+];
+var EL_GAEUN = [
+  "청색·녹색 계열과 동쪽 방향, 아침 산책처럼 싹을 틔우는 습관이 부족한 목(木) 기운을 보완합니다.",
+  "붉은 계열과 남쪽 방향, 햇빛을 쬐고 몸을 따뜻하게 하는 습관이 부족한 화(火) 기운을 보완합니다.",
+  "황토색·베이지 계열과 집·사무실의 중심 자리, 규칙적인 식사와 저축 습관이 부족한 토(土) 기운을 보완합니다.",
+  "흰색·은색 계열과 서쪽 방향, 정리정돈과 마감 습관이 부족한 금(金) 기운을 보완합니다.",
+  "검은색·남색 계열과 북쪽 방향, 물 가까이 쉬고 기록하는 습관이 부족한 수(水) 기운을 보완합니다."
+];
+var SIPSEONG = [
+  ["비견","겁재"],["식신","상관"],["편재","정재"],["편관","정관"],["편인","정인"]
+];
+var SIPSEONG_KW = [
+  "내 힘과 동료의 달, 주도권을 잡되 경쟁 지출을 조심",
+  "표현과 생산의 달, 만든 것을 내놓을수록 기회가 열림",
+  "돈이 움직이는 달, 기회를 잡되 무리한 확장은 경계",
+  "책임과 압박의 달, 자리와 규칙을 지키면 인정이 따름",
+  "배움과 충전의 달, 공부와 문서가 다음 기회를 만듦"
+];
+function sipseong(dayStem, targetStem){
+  var diff = ((STEM_EL[targetStem]-STEM_EL[dayStem])%5+5)%5;
+  return {name:SIPSEONG[diff][(dayStem%2===targetStem%2)?0:1], group:diff};
+}
+function esc(s){
+  return s.replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+var JIJANGGAN = [ /* 지장간: 여기·중기·정기 (천간 인덱스) */
+  [8,9],[9,7,5],[4,2,0],[0,1],[1,9,4],[4,6,2],
+  [2,5,3],[3,1,5],[4,8,6],[6,7],[7,3,4],[4,0,8]
+];
+var UNSUNG = ["장생","목욕","관대","건록","제왕","쇠","병","사","묘","절","태","양"];
+var JANGSAENG = [11,6,2,9,2,9,5,0,8,3]; /* 일간별 장생 지지 */
+function unsung(dayStem, branch){
+  var start = JANGSAENG[dayStem];
+  var step = (dayStem%2===0) ? (branch-start+12)%12 : (start-branch+12)%12;
+  return UNSUNG[step];
+}
+var MONTH_PERIOD = ["2/4~3/5","3/6~4/4","4/5~5/5","5/6~6/5","6/6~7/6","7/7~8/7",
+  "8/8~9/7","9/8~10/7","10/8~11/7","11/8~12/6","12/7~1/5","1/6~2/3"];
+var LUCK = [
+  {color:"청색·녹색",dir:"동쪽",num:"3 · 8"},
+  {color:"붉은색",dir:"남쪽",num:"2 · 7"},
+  {color:"황토색·베이지",dir:"가운데",num:"5 · 10"},
+  {color:"흰색·은색",dir:"서쪽",num:"4 · 9"},
+  {color:"검은색·남색",dir:"북쪽",num:"1 · 6"}
+];
+function grade(score){
+  return score>=82?"매우 좋음":score>=72?"좋음":score>=62?"보통":score>=54?"신중":"주의";
+}
+
+/* 스레드 팔로우+댓글 ‘금맥’ 확인 버튼을 누른 분께 부적 다운로드 열기 (무료 맛보기/샘플 보기로는 열리지 않음, 이 페이지 안에서만 유지) */
+var bujeokUnlocked = false;
+function unlockBujeok(){
+  if(bujeokUnlocked) return;
+  bujeokUnlocked = true;
+  document.getElementById("bujeokBox").classList.add("unlocked");
+  document.getElementById("bujeokStatus").textContent = "열렸어요 · 부적을 다운로드할 수 있습니다";
+  var dl = document.getElementById("bujeokDownload");
+  dl.href = "assets/bujeok.jpg";
+  dl.setAttribute("download", "사주금맥-재물건강소원성취부적.jpg");
+  dl.classList.remove("disabled");
+  dl.removeAttribute("aria-disabled");
+  dl.removeAttribute("tabindex");
+  var confirmBtn = document.getElementById("bujeokConfirm");
+  confirmBtn.disabled = true;
+  confirmBtn.textContent = "확인했어요 · 부적이 열렸습니다";
+}
+
+document.getElementById("bujeokConfirm").addEventListener("click", unlockBujeok);
+document.getElementById("bujeokCopyKw").addEventListener("click", function(){
+  var msg = document.getElementById("bujeokCopyMsg");
+  function done(){ msg.textContent = "복사됐어요"; }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = "금맥"; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ msg.textContent = "댓글에 ‘금맥’이라고 직접 입력해 주세요"; }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText("금맥").then(done, fallback);
+  } else { fallback(); }
+});
+
+function renderAnalysis(opt){
+  var r = opt.r, hourKnown = opt.hourKnown;
+  var counts = [0,0,0,0,0];
+  r.pillars.forEach(function(p){ counts[STEM_EL[p.stem]]++; counts[BRANCH_EL[p.branch]]++; });
+  var total = r.pillars.length*2;
+  var dayEl = STEM_EL[r.dStem];
+  var wealthEl = (dayEl+2)%5;                             /* 내가 극하는 오행 = 재성 */
+  var wealthCount = counts[wealthEl];
+  var strong = counts.indexOf(Math.max.apply(null,counts));
+  var weak = counts.indexOf(Math.min.apply(null,counts));
+
+  var wealthText = wealthCount===0
+    ? "원국에 재성("+EL[wealthEl]+")이 드러나 있지 않습니다. 돈이 없는 사주가 아니라, 대운·세운에서 재성이 들어오는 시기에 크게 움직이는 구조입니다. 그 시기를 아는 것이 이 사주의 핵심입니다."
+    : wealthCount>=3
+    ? "재성("+EL[wealthEl]+")이 원국에 "+wealthCount+"개로 넉넉합니다. 돈의 기회가 자주 찾아오는 구조인 만큼, 버는 것보다 지키고 굴리는 법이 재물운의 승부처입니다."
+    : "재성("+EL[wealthEl]+")이 원국에 "+wealthCount+"개 자리 잡고 있습니다. 무리한 확장보다 내 방식대로 꾸준히 쌓을 때 돈이 모이는 구조입니다.";
+
+  var balanceText = counts[weak]===0
+    ? EL[weak]+" 기운이 원국에 없습니다. 부족한 기운은 색·방향·생활 습관으로 보완할 수 있고, 본편 분석지의 개운법에서 구체적으로 다룹니다."
+    : "가장 강한 기운은 "+EL[strong]+", 가장 약한 기운은 "+EL[weak]+"입니다. 이 균형이 성격과 돈 버는 방식에 그대로 드러납니다.";
+
+  var ohHtml = counts.map(function(c,i){
+    return '<div class="oh"><span>'+EL[i]+'</span><div class="bar"><div class="fill" style="width:'+
+      Math.round(c/total*100)+'%;background:'+EL_COLOR[i]+'"></div></div><span>'+Math.round(c/total*100)+'%</span></div>';
+  }).join("");
+
+  var res = document.getElementById("result");
+
+  if(!opt.sample){
+    var pillarName = ["년","월","일","시"];
+    var pillarHtml = "";
+    if(!hourKnown) pillarHtml += '<div class="pillar"><div class="pl">시</div><div class="ch" style="color:var(--muted)">?</div><div class="ko">시간 미입력</div></div>';
+    pillarHtml += r.pillars.map(function(p,i){ return {p:p,i:i}; }).reverse().map(function(o){
+      var p = o.p, i = o.i;
+      return '<div class="pillar'+(i===2?' day':'')+'"><div class="pl">'+pillarName[i]+(i===2?' · 나':'')+'</div>'+
+        '<div class="ch">'+STEMS_H[p.stem]+BRANCHES_H[p.branch]+'</div>'+
+        '<div class="ko">'+STEMS[p.stem]+BRANCHES[p.branch]+'</div></div>';
+    }).join("");
+    res.innerHTML =
+      '<h3>'+opt.title+'</h3>'+
+      '<p class="sub">'+opt.sub+' · 일간은 <b>'+STEMS[r.dStem]+'('+STEMS_H[r.dStem]+') · '+EL[dayEl]+'</b>입니다</p>'+
+      '<div class="pillars">'+pillarHtml+'</div>'+
+      '<div class="ohaeng">'+ohHtml+'</div>'+
+      '<div class="taste">'+
+        '<div class="t"><b>① 타고난 기운 — '+STEMS[r.dStem]+EL[dayEl].slice(1)+' 일간</b><p>'+DAY_DESC[r.dStem]+'</p></div>'+
+        '<div class="t"><b>② 재물운 맛보기 — 재성 '+EL[wealthEl]+'</b><p>'+wealthText+'</p></div>'+
+        '<div class="t"><b>③ 오행 균형</b><p>'+balanceText+'</p></div>'+
+      '</div>'+
+      '<div class="lock"><b>여기서부터는 분석지에서 열립니다</b>'+
+      '<ul class="lock-list">'+
+        ["2027년 돈이 새는 달","내 금맥이 열리는 시기","열두 달 재물 흐름"].map(function(t){
+          return '<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'+
+            t+'<span class="lock-tag">분석지에서 공개</span></li>';
+        }).join("")+
+      '</ul>'+
+      '<p>위 세 항목의 본문은 신청 후 받는 분석지에서 확인하실 수 있습니다. 재성이 강해지는 대운·세운의 시기, 돈이 새는 자리와 막는 법, 직업·사업 방향까지 끝까지 풀어드립니다.</p>'+
+      '<div class="btnrow"><a class="btn gold" href="'+DAANGN+'" target="_blank" rel="noopener">당근에서 본편 신청하기</a>'+
+      '<a class="btn ghost" href="#bujeok">재물·건강·소원성취 부적 받기</a>'+
+      '<a class="btn ghost" href="#sample">샘플 먼저 보기</a></div></div>';
+    res.classList.add("show");
+    res.scrollIntoView({behavior:"smooth", block:"start"});
+    return;
+  }
+
+  /* ===== 무료 사주분석 샘플: 2027년 신년운세 보고서 양식 ===== */
+  var now = opt.now;
+  var fortuneYear = (now.getMonth()+1>=11) ? now.getFullYear()+1 : now.getFullYear();
+  var fyIdx = ((fortuneYear-4)%60+60)%60;
+  var fyStem = fyIdx%10, fyBranch = fyIdx%12;
+  var fyStemSp = sipseong(r.dStem, fyStem);
+  var fyBranchSp = sipseong(r.dStem, JIJANGGAN[fyBranch][JIJANGGAN[fyBranch].length-1]);
+
+  /* 십성 그룹 개수 (천간 + 지지 정기) */
+  var groupCount = [0,0,0,0,0];
+  r.pillars.forEach(function(p){
+    groupCount[sipseong(r.dStem,p.stem).group]++;
+    var jj = JIJANGGAN[p.branch];
+    groupCount[sipseong(r.dStem,jj[jj.length-1]).group]++;
+  });
+
+  /* 원국 표: 나의 사주 한눈에 — 오른쪽부터 년월일시 (화면 왼쪽부터 시·일·월·년) */
+  var colOrder = [3,2,1,0];
+  var colName = ["년","월","일","시"];
+  function wonRow(label, fn){
+    var tds = colOrder.map(function(i){
+      return '<td'+(i===2?' class="daycol"':'')+'>'+fn(r.pillars[i],i)+'</td>';
+    }).join("");
+    return '<tr><td class="rowlab">'+label+'</td>'+tds+'</tr>';
+  }
+  var wonTable = '<table class="won-table"><thead><tr><th>년월일시</th>'+
+    colOrder.map(function(i){ return '<th'+(i===2?' class="daycol"':'')+'>'+colName[i]+'</th>'; }).join("")+
+    '</tr></thead><tbody>'+
+    wonRow("천간", function(p,i){
+      var sp = i===2 ? "나 자신" : sipseong(r.dStem,p.stem).name;
+      return '<span class="big">'+STEMS_H[p.stem]+' '+STEMS[p.stem]+'</span><span class="small">'+sp+'</span>';
+    })+
+    wonRow("지지", function(p){
+      var jj = JIJANGGAN[p.branch];
+      return '<span class="big">'+BRANCHES_H[p.branch]+' '+BRANCHES[p.branch]+'</span><span class="small">'+
+        sipseong(r.dStem,jj[jj.length-1]).name+'</span>';
+    })+
+    wonRow("오행", function(p){
+      return EL[STEM_EL[p.stem]].charAt(0)+' · '+EL[BRANCH_EL[p.branch]].charAt(0);
+    })+
+    wonRow("지장간", function(p){
+      return JIJANGGAN[p.branch].map(function(s){ return STEMS[s]; }).join("·");
+    })+
+    wonRow("12운성", function(p){ return unsung(r.dStem,p.branch); })+
+    '</tbody></table>';
+
+  /* 능력치 (재미로 보는 샘플 지수) */
+  var ability = [
+    ["리더십",groupCount[3]],["표현력",groupCount[1]],["재물 감각",groupCount[2]],
+    ["인복",groupCount[4]+groupCount[0]],["학습·직관",groupCount[4]],["뚝심",groupCount[0]]
+  ].map(function(a){
+    var score = Math.min(97, 42 + a[1]*11);
+    return '<div class="oh" style="grid-template-columns:76px 1fr 30px"><span style="white-space:nowrap">'+a[0]+'</span><div class="bar"><div class="fill" style="width:'+
+      score+'%;background:var(--gold)"></div></div><span>'+score+'</span></div>';
+  }).join("");
+
+  /* 운세 성적표 */
+  function fieldScore(group){
+    var s = 54 + groupCount[group]*5;
+    if(fyStemSp.group===group) s += 8;
+    if(fyBranchSp.group===group) s += 6;
+    return Math.max(38, Math.min(92, s));
+  }
+  var fields = [["재물",2],["일·직장",3],["애정",2],["건강",4]];
+  var fieldScores = fields.map(function(f){ return fieldScore(f[1]); });
+  var totalScore = Math.round(fieldScores.reduce(function(a,b){return a+b;},0)/4);
+  var scoreRows = fields.map(function(f,i){
+    return '<div class="oh"><span>'+f[0]+'</span><div class="bar"><div class="fill" style="width:'+
+      fieldScores[i]+'%;background:var(--gold)"></div></div><span>'+fieldScores[i]+'</span></div>';
+  }).join("");
+
+  /* 열두 달 한눈에: 입춘 인월부터 */
+  var firstMonthStem = ((fyStem%5)*2+2)%10;
+  var monthRows = "", bestMonth = "", bestScore = -1;
+  for(var k=0;k<12;k++){
+    var ms = (firstMonthStem+k)%10, mb = (2+k)%12;
+    var sp = sipseong(r.dStem, ms);
+    var mScore = 62
+      + (STEM_EL[ms]===weak?12:STEM_EL[ms]===strong?-10:0)
+      + (BRANCH_EL[mb]===weak?8:BRANCH_EL[mb]===strong?-7:0);
+    mScore = Math.max(30, Math.min(96, mScore));
+    if(mScore>bestScore){ bestScore = mScore; bestMonth = STEMS[ms]+BRANCHES[mb]+"월"; }
+    monthRows += '<tr><td style="white-space:nowrap">'+MONTH_PERIOD[k]+'</td>'+
+      '<td class="ganji">'+STEMS_H[ms]+BRANCHES_H[mb]+' <span style="font-size:12px;color:var(--muted)">'+STEMS[ms]+BRANCHES[mb]+'월</span></td>'+
+      '<td class="sipseong">'+grade(mScore)+'</td><td class="kw">'+SIPSEONG_KW[sp.group]+'</td></tr>';
+  }
+
+  /* 재성이 앉은 자리 */
+  var spots = [];
+  var spotName = ["년주(집안·초년)","월주(사회·직업)","일주(내 자리)","시주(말년·자식)"];
+  r.pillars.forEach(function(p,i){
+    if(STEM_EL[p.stem]===wealthEl) spots.push(spotName[i]+" 천간 "+STEMS[p.stem]);
+    if(BRANCH_EL[p.branch]===wealthEl) spots.push(spotName[i]+" 지지 "+BRANCHES[p.branch]);
+  });
+  var spotText = spots.length
+    ? "재성은 "+spots.join(", ")+"에 앉아 있습니다. 돈의 기운이 어느 삶의 자리에 걸려 있는지를 보여주는 대목입니다."
+    : "재성이 원국 표면에 드러나 있지 않아, 운에서 재성이 들어오는 시기가 돈의 변곡점이 됩니다.";
+
+  var dayPillar = STEMS[r.dStem]+BRANCHES[r.pillars[2].branch];
+  var luck = LUCK[weak];
+
+  res.innerHTML =
+    '<div class="report-cover">'+
+      '<img class="logo" src="assets/logo.jpg" alt="사주금맥 로고">'+
+      '<div class="rc-top">命理精解 · 四柱金脈</div>'+
+      '<div class="rc-brand">사주<span>금맥</span></div>'+
+      '<p class="rc-sub">'+fortuneYear+'년 신년운세 보고서 · 샘플<br>샘플 님의 '+fortuneYear+'년 운세 · 한 해의 기운을 읽다</p>'+
+    '</div>'+
+    '<span class="sample-badge">무료 사주분석 샘플</span>'+
+    '<h3>나의 사주 한눈에</h3>'+
+    '<p class="sub">'+opt.sub+' · 이 시각을 생년월일시로 삼은 샘플 원국입니다. 일간은 <b>'+STEMS[r.dStem]+'('+STEMS_H[r.dStem]+') · '+EL[dayEl]+'</b>, 일주는 '+dayPillar+'('+STEMS_H[r.dStem]+BRANCHES_H[r.pillars[2].branch]+')입니다</p>'+
+    wonTable+
+    '<p class="sheet-note">실제 보고서에서는 여기에 신살, 대운수, 절기 기준과 핵심 요약(강약·용신)이 함께 실립니다.</p>'+
+
+    '<div class="taste">'+
+      '<div class="t"><b>한눈에 보는 나의 사주 — '+dayPillar+' 일주</b><p>'+DAY_DESC[r.dStem]+'</p>'+
+      '<div class="ohaeng">'+ohHtml+'</div><p style="margin-top:12px">'+balanceText+'</p></div>'+
+      '<div class="t"><b>사주 능력치</b><div class="ohaeng" style="margin-top:6px">'+ability+'</div>'+
+      '<p class="sheet-note">재미로 보는 샘플 지수예요. 원국에 놓인 십성의 세력으로 계산했습니다.</p></div>'+
+    '</div>'+
+
+    '<div class="t" style="background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px">'+
+      '<b style="display:block;margin-bottom:4px">'+fortuneYear+'년 총운 · 운세 성적표 — '+STEMS[fyStem]+BRANCHES[fyBranch]+'('+STEMS_H[fyStem]+BRANCHES_H[fyBranch]+')년 · 종합 '+totalScore+'점 · '+grade(totalScore)+'</b>'+
+      '<p style="margin:0 0 10px;color:var(--muted);font-size:14.5px">올해 들어오는 기운은 천간 '+STEMS[fyStem]+'('+fyStemSp.name+')와 지지 '+BRANCHES[fyBranch]+'('+fyBranchSp.name+')입니다. '+SIPSEONG_KW[fyStemSp.group]+' 흐름이 한 해의 큰 그림입니다.</p>'+
+      '<div class="ohaeng" style="margin-top:0">'+scoreRows+'</div>'+
+      '<p class="sheet-note">샘플 지수입니다. 실제 보고서에서는 총운 해설, 운세 그래프·달력, 올해를 감싸는 대운까지 이어집니다.</p>'+
+    '</div>'+
+
+    '<div class="t" style="background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px">'+
+      '<b style="display:block;margin-bottom:4px">열두 달 한눈에</b>'+
+      '<p style="margin:0 0 8px;color:var(--muted);font-size:14.5px">달의 경계는 절기로 나눴습니다. 실제 보고서에서는 달마다의 브리핑이 한 장씩 이어집니다.</p>'+
+      '<table class="month-table"><thead><tr><th>기간</th><th>월운</th><th>종합</th><th>흐름</th></tr></thead><tbody>'+monthRows+'</tbody></table>'+
+    '</div>'+
+
+    '<div class="duo" style="margin-top:12px">'+
+      '<div class="t" style="background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px"><b style="display:block;margin-bottom:4px">분야별 운세 — 재물운</b><p style="margin:0;color:var(--muted);font-size:14.5px">'+wealthText+' '+spotText+'</p></div>'+
+      '<div class="t" style="background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px"><b style="display:block;margin-bottom:4px">분야별 운세 — 직업·사업운</b><p style="margin:0;color:var(--muted);font-size:14.5px">'+EL_STRONG[strong]+' 올해는 '+fyStemSp.name+'의 기운이 들어오니, '+SIPSEONG_KW[fyStemSp.group]+' 방향으로 일의 무게를 실어 보세요.</p></div>'+
+      '<div class="t" style="background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px"><b style="display:block;margin-bottom:4px">분야별 운세 — 애정·결혼운</b><p style="margin:0;color:var(--muted);font-size:14.5px">배우자 자리인 일지 '+BRANCHES[r.pillars[2].branch]+'의 12운성은 '+unsung(r.dStem,r.pillars[2].branch)+'입니다. 가까운 사람과의 약속을 현실적으로 지키는 것이 올해 관계운의 핵심입니다.</p></div>'+
+      '<div class="t" style="background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px"><b style="display:block;margin-bottom:4px">분야별 운세 — 건강운</b><p style="margin:0;color:var(--muted);font-size:14.5px">'+EL_WEAK[weak]+' 격한 운동보다 꾸준한 움직임과 잠을 챙기는 쪽이 잘 맞습니다.</p></div>'+
+    '</div>'+
+
+    '<div class="t" style="background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px">'+
+      '<b style="display:block;margin-bottom:4px">올해의 행운 요소 · 개운 카드</b>'+
+      '<p style="margin:0;color:var(--muted);font-size:14.5px">'+EL_GAEUN[weak]+'</p>'+
+      '<div class="luck"><div><span>행운의 색</span><b>'+luck.color+'</b></div>'+
+      '<div><span>행운의 방향</span><b>'+luck.dir+'</b></div>'+
+      '<div><span>행운의 숫자</span><b>'+luck.num+'</b></div></div>'+
+    '</div>'+
+
+    '<div class="t" style="background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px">'+
+      '<b style="display:block;margin-bottom:4px">요약 카드</b>'+
+      '<p style="margin:0;color:var(--muted);font-size:14.5px">'+dayPillar+' 일주 · '+STEMS[r.dStem]+EL[dayEl].slice(1)+' 일간 · 강한 기운 '+EL[strong]+' · 보완할 기운 '+EL[weak]+' · '+fortuneYear+'년 종합 '+totalScore+'점('+grade(totalScore)+') · 행운의 달 '+bestMonth+'</p>'+
+      '<ul class="toc-mini">'+
+        '<li>원국 — 나의 사주 한눈에<span>샘플에서 보기</span></li>'+
+        '<li>한 해의 큰 그림 — 총운·성적표·열두 달·대운<span>일부 공개</span></li>'+
+        '<li>분야별 운세 — 직업·재물·애정·건강<span>일부 공개</span></li>'+
+        '<li>열두 달 브리핑 — 월별 한 장씩<span>본편에서</span></li>'+
+        '<li>정리 — 개운 카드·체크리스트·길일<span>본편에서</span></li>'+
+        '<li>'+(fortuneYear+1)+'년 미리 보기<span>본편에서</span></li>'+
+      '</ul>'+
+    '</div>'+
+    '<p class="sheet-note">이 샘플은 버튼을 누른 시각을 생년월일시로 삼아 세운 원국이라, 본인의 사주가 아닙니다. 실제 신년운세 보고서의 구성과 양식을 보여드리는 예시이며, 누를 때마다 그 시각의 만세력으로 새로 계산됩니다.</p>'+
+
+    '<div class="lock"><b>내 생년월일시로 받으면, 이 양식 그대로 내 보고서가 됩니다</b>'+
+    '<p>원국부터 총운·열두 달 브리핑·분야별 운세·개운 카드까지, 사주금맥 분석지에서 끝까지 풀어드립니다.</p>'+
+    '<div class="btnrow"><a class="btn gold" href="'+DAANGN+'" target="_blank" rel="noopener">당근에서 본편 신청하기</a>'+
+    '<a class="btn ghost" href="#bujeok">팔로우+댓글 금맥으로 부적 받기</a>'+
+    '<button class="btn ghost" type="button" id="sampleAgain">지금 시간으로 다시 계산</button>'+
+    '</div></div>';
+  res.classList.add("show");
+  res.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function showSampleAnalysis(){
+  var now = new Date();
+  var y = now.getFullYear(), m = now.getMonth()+1, d = now.getDate();
+  var mins = now.getHours()*60 + now.getMinutes();
+  var hourBranch = Math.floor(((mins+30)%1440)/120);      /* 23:30부터 자시 */
+  var hh = ("0"+now.getHours()).slice(-2), mi = ("0"+now.getMinutes()).slice(-2);
+  renderAnalysis({
+    r: calc(y,m,d,hourBranch),
+    hourKnown: true,
+    sample: true,
+    now: now,
+    title: "지금 이 시각으로 세운 샘플 원국",
+    sub: y+"년 "+m+"월 "+d+"일 "+hh+":"+mi+"에 눌러 계산한 만세력"
+  });
+}
+document.getElementById("sampleBtn").addEventListener("click", showSampleAnalysis);
+document.getElementById("result").addEventListener("click", function(e){
+  if(e.target.id === "sampleAgain") showSampleAnalysis();
+});
+
+document.getElementById("tasteForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var err = document.getElementById("err");
+  var name = document.getElementById("name").value.trim() || "당신";
+  var y = parseInt(document.getElementById("yy").value,10);
+  var m = parseInt(document.getElementById("mm").value,10);
+  var d = parseInt(document.getElementById("dd").value,10);
+  var hour = parseInt(document.getElementById("hour").value,10);
+  var valid = y>=1900 && y<=2100 && m>=1 && m<=12 && d>=1 && d<=31 &&
+    (function(){ var t=new Date(y,m-1,d); return t.getFullYear()===y && t.getMonth()===m-1 && t.getDate()===d; })();
+  if(!valid){
+    err.textContent = "생년월일을 다시 확인해 주세요. 예) 1990년 3월 15일이면 1990 · 3 · 15";
+    err.style.display = "block"; return;
+  }
+  err.style.display = "none";
+  renderAnalysis({
+    r: calc(y,m,d,hour),
+    hourKnown: hour>=0,
+    sample: false,
+    title: esc(name)+"님의 사주 원국",
+    sub: y+"년 "+m+"월 "+d+"일"+(gender?" · "+gender:"")
+  });
+});
+
+/* 샘플 미리보기: 실제 2027년 신년운세 보고서(전 53쪽) 대표 페이지, 이름·생년 정보 가림 */
+var SAMPLES = [
+  {tab:"표지", title:"표지 — 한 권의 운명 기록",
+   desc:"실제 보고서 표지입니다. 命理精解 · 사주금맥 四柱金脈, 오행 원도와 함께 받는 분의 이름이 새겨지고 ‘한 권의 운명 기록 · 전 53쪽’으로 제작됩니다. 샘플에서는 이름을 가렸습니다.",
+   imgs:[["assets/sample-01-cover.jpg","사주금맥 2027년 신년운세 보고서 표지 샘플"]],
+   cap:"<b>실제 보고서 표지</b> · 이름은 ‘샘플 님’으로 가렸습니다"},
+  {tab:"오행·능력치 한눈에", title:"오행·능력치 한눈에 — 한눈에 보는 나의 사주",
+   desc:"사주 캐릭터(샘플은 ‘꽃을 품은 푸른 소’)와 다섯 기운의 균형을 그림으로 보여줍니다. 샘플 원국은 토(土) 47% · 목(木) 29%로 나를 돕는 기운은 수(水)이고, 사주 능력치에서는 재물 감각 97이 최고, 학습·직관 53이 키워 볼 능력치로 나옵니다.",
+   imgs:[["assets/sample-02-ohaeng-ability.jpg","오행 균형과 사주 능력치를 한눈에 보여주는 샘플 페이지"]],
+   cap:"<b>실제 보고서 04쪽</b> · 한눈에 보는 나의 사주 (이름 가림)"},
+  {tab:"운세 성적표", title:"2027년 운세 성적표",
+   desc:"샘플 원국 기준 2027년 정미(丁未)년 운세 날씨는 ‘흐리고 비’ 46점입니다. 재물 57 · 일/직장 63 · 애정 60 · 건강 55처럼 분야별 점수와 한 줄 코멘트가 붙고, 올해 들어오는 기운(천간 丁 식신 · 지지 未 편재)까지 이어집니다.",
+   imgs:[["assets/sample-03-scorecard.jpg","2027년 운세 성적표 샘플 페이지"]],
+   cap:"<b>실제 보고서 06쪽</b> · 운세 성적표"},
+  {tab:"열두 달 한눈에", title:"열두 달 한눈에 — 열두 달 운세 그래프",
+   desc:"절기로 나눈 열두 달의 운세 점수와 날씨를 그래프로 보여줍니다. 샘플에서는 계묘월이 최고 95점, 병오월이 최저 29점이고, 행운의 달과 조심할 달이 한눈에 정리돼 있습니다. 뒤쪽에서는 달마다 한 장씩 브리핑이 이어집니다.",
+   imgs:[["assets/sample-04-twelve-months.jpg","열두 달 한눈에와 열두 달 운세 그래프 샘플 페이지"]],
+   cap:"<b>실제 보고서 08쪽</b> · 열두 달 한눈에 · 열두 달 운세 그래프"}
+];
+var TOC = [
+  ["01","원국","나의 사주 한눈에 · 한눈에 보는 나의 사주 (3–4쪽)"],
+  ["02","한 해의 큰 그림","총운 · 운세 성적표 · 열두 달 · 그래프 · 달력 · 대운 (5–11쪽)"],
+  ["03","분야별 운세","직업·사업 · 재물 · 애정·결혼 · 건강 · 귀인·도화·역마 (12–20쪽)"],
+  ["04","열두 달 브리핑","임인월부터 계축월까지, 달마다 한 장씩 (20–44쪽)"],
+  ["05","정리","행운 요소 · 개운 카드 · 계절별 전략 · 체크리스트 · 요약 카드 (45–49쪽)"],
+  ["06","길일 · 다음 해","2027년 길일 모음 · 2028년 미리 보기 (50–52쪽)"]
+];
+document.getElementById("tocList").innerHTML = TOC.map(function(t){
+  return '<li><b>'+t[0]+'</b>'+t[1]+'<span>'+t[2]+'</span></li>';
+}).join("");
+
+var tabsEl = document.getElementById("sampleTabs");
+tabsEl.innerHTML = SAMPLES.map(function(s,i){
+  return '<button type="button" role="tab" data-i="'+i+'"'+(i===0?' class="on"':'')+'>'+s.tab+'</button>';
+}).join("");
+function showSample(i){
+  var s = SAMPLES[i];
+  tabsEl.querySelectorAll("button").forEach(function(b,j){ b.classList.toggle("on", j===i); });
+  document.getElementById("sampleTitle").textContent = s.title;
+  document.getElementById("sampleDesc").textContent = s.desc;
+  var stack = document.getElementById("samplePage");
+  stack.className = "page-stack" + (s.imgs.length > 1 ? " dual" : "");
+  stack.innerHTML = s.imgs.map(function(im){
+    return '<figure><img src="'+im[0]+'" alt="'+im[1]+'" loading="lazy"></figure>';
+  }).join("");
+  document.getElementById("sampleCap").innerHTML = s.cap;
+}
+tabsEl.addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(b) showSample(parseInt(b.dataset.i,10));
+});
+showSample(0);
+</script>
+</body>
+</html>
