@@ -80,23 +80,46 @@ a{color:inherit}
 .price-card h3{font-family:"Noto Serif KR",serif;font-size:20px;margin:0 0 6px;line-height:1.35}
 .price-card .desc{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;flex:1}
 .price-card.featured .desc{color:#ddd4ba}
+.pages{align-self:flex-start;margin-top:10px;font-size:12.5px;font-weight:800;letter-spacing:.02em;
+  color:var(--accent);background:var(--chip);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.price-card.featured .pages{color:var(--gold2);background:rgba(255,255,255,.1)}
 .price{font-family:"Noto Serif KR",serif;font-weight:900;letter-spacing:-.01em;
-  font-size:clamp(20px,5.2vw,34px);line-height:1.2;margin:16px 0 16px;white-space:nowrap}
+  font-size:clamp(20px,5.2vw,34px);line-height:1.2;margin:10px 0 16px;white-space:nowrap}
 .price .won{font-size:.55em;font-weight:700;margin-left:2px}
 .price-card.featured .price{color:var(--gold2)}
 .price-card .btn{width:100%;min-height:50px}
+.extra-menus{margin:14px 0 0;padding:12px 16px;background:var(--chip);border:1px solid var(--line);
+  border-radius:14px;font-size:13.5px;color:var(--muted);line-height:1.65}
+.extra-menus b{color:var(--ink);font-weight:800}
+.apply-guide{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:22px 24px;box-shadow:var(--shadow)}
+.apply-guide h3{font-family:"Noto Serif KR",serif;font-size:18px;margin:0 0 8px}
+.apply-guide p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.apply-guide ol{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px}
+.apply-guide ol li{position:relative;padding-left:30px;font-size:14.5px;font-weight:800;line-height:1.45}
+.apply-guide ol li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;
+  background:var(--chip);color:var(--accent);font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.apply-guide ol li span{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:1px}
+.apply-guide .ship{display:inline-block;margin:0;padding:9px 15px;border-radius:999px;background:var(--navy);
+  color:#f5e9c8;font-size:13.5px;font-weight:800}
+.apply-guide .ship b{color:var(--gold2)}
 .price-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn.kakao{background:#fee500;color:#191919;border-color:#fee500}
 .price-actions .note{margin:0}
+@media(max-width:760px){
+  .price-grid{grid-template-columns:1fr;gap:12px}
+}
 @media(max-width:640px){
-  .price-grid{gap:8px}
-  .price-card{padding:20px 10px 14px;border-radius:16px}
-  .price-badge{left:10px;font-size:11px;padding:3px 10px}
-  .price-card h3{font-size:15px}
-  .price-card .desc{font-size:12px;line-height:1.45}
-  .price{margin:12px 0 12px}
-  .price-card .btn{min-height:46px;padding:10px 4px;font-size:13.5px}
+  .price-card{padding:20px 16px 16px;border-radius:18px}
+  .price-badge{left:16px;font-size:11px;padding:3px 10px}
+  .price-card h3{font-size:19px}
+  .price-card .desc{font-size:13.5px;line-height:1.55}
+  .pages{font-size:12px}
+  .price{margin:10px 0 14px;font-size:28px}
+  .price-card .btn{min-height:48px;padding:11px 10px;font-size:14.5px}
   .price-actions .btn{flex:1}
+  .apply-guide{padding:20px 16px;border-radius:18px}
+  .apply-guide ol{grid-template-columns:1fr}
 }
 
 /* 섹션 */
@@ -341,7 +364,7 @@ footer a{font-weight:700;padding:8px 0;display:inline-block;min-height:36px}
         <a class="btn gold" href="#taste">무료 사주 맛보기</a>
         <a class="btn ghost" href="#sample">샘플 미리보기</a>
       </div>
-      <div class="meta"><span>가입·결제 없이 맛보기</span><span>스레드 팔로우+댓글 ‘금맥’이면 재물·건강·소원성취 부적 다운로드</span><span>입력 정보는 이 브라우저에서만 계산</span><span>원주 무실동 · 연중무휴</span></div>
+      <div class="meta"><span>가입·결제 없이 맛보기</span><span>스레드 팔로우+댓글 ‘금맥’이면 재물·건강·소원성취 부적 다운로드</span><span>입력 정보는 이 브라우저에서만 계산</span><span>원주 무실동 · 당일 저녁~24시간 이내 이메일 발송</span></div>
     </div>
   </div>
 
@@ -352,22 +375,58 @@ footer a{font-weight:700;padding:8px 0;display:inline-block;min-height:36px}
       <div class="price-card">
         <h3>2027 신년운세</h3>
         <p class="desc">2027년 한 해 총운과 운세 성적표, 열두 달 흐름까지 담은 신년운세 보고서</p>
+        <div class="pages">약 53쪽</div>
         <div class="price">8,900<span class="won">원</span></div>
         <a class="btn navy" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">신청하기</a>
       </div>
       <div class="price-card featured">
         <span class="price-badge">대표</span>
-        <h3>재물운 분석</h3>
-        <p class="desc">돈이 들어오는 방식과 새는 자리, 내 금맥이 열리는 시기를 파헤치는 재물운 분석지</p>
+        <h3>금전운</h3>
+        <p class="desc">돈이 들어오는 방식과 새는 자리, 내 금맥이 열리는 시기를 파헤치는 금전운 분석지</p>
+        <div class="pages">약 53쪽</div>
         <div class="price">12,900<span class="won">원</span></div>
         <a class="btn gold" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">신청하기</a>
       </div>
       <div class="price-card">
-        <h3>상세사주</h3>
-        <p class="desc">원국부터 대운·세운, 분야별 운세까지 최대 127페이지 종합 분석지</p>
+        <h3>상세 사주</h3>
+        <p class="desc">원국부터 대운·세운, 분야별 운세까지 약 127쪽에 담은 종합 분석지</p>
+        <div class="pages">약 127쪽</div>
         <div class="price">18,900<span class="won">원</span></div>
         <a class="btn navy" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">신청하기</a>
       </div>
+      <div class="price-card">
+        <h3>간단 사주</h3>
+        <p class="desc">원국과 타고난 기질, 앞으로의 큰 흐름을 핵심만 간추려 담은 기본 분석지</p>
+        <div class="pages">약 44쪽</div>
+        <div class="price">9,900<span class="won">원</span></div>
+        <a class="btn navy" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">신청하기</a>
+      </div>
+      <div class="price-card">
+        <h3>애정운</h3>
+        <p class="desc">인연이 들어오는 시기와 배우자 자리, 관계에서 조심할 점을 살펴보는 애정운 분석지</p>
+        <div class="pages">약 51쪽</div>
+        <div class="price">12,900<span class="won">원</span></div>
+        <a class="btn navy" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">신청하기</a>
+      </div>
+      <div class="price-card">
+        <h3>궁합</h3>
+        <p class="desc">두 사람의 사주를 나란히 놓고 서로 맞는 기운과 부딪히는 자리를 풀어보는 궁합 분석지</p>
+        <div class="pages">약 101쪽</div>
+        <div class="price">19,900<span class="won">원</span></div>
+        <a class="btn navy" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">신청하기</a>
+      </div>
+    </div>
+    <p class="extra-menus"><b>추가 문의 가능 메뉴(8개)</b> — 월별운세 · 직장운 · 합격운 · 택일 · 성명풀이 · 작명 · 매매 · 방위</p>
+    <div class="apply-guide" aria-label="신청 방법 안내">
+      <h3>신청 방법</h3>
+      <p>당근 판매페이지에서 메뉴를 고르고 입금하신 뒤, 아래 4가지를 함께 남겨 주세요.</p>
+      <ol>
+        <li>이름 · 성별</li>
+        <li>생년월일시 <span>양력·음력 구분 · 시간을 모르면 ‘모름’</span></li>
+        <li>태어난 지역(시·군) <span>출생지 경도에 맞춘 정확한 시차 보정용</span></li>
+        <li>받을 이메일 주소</li>
+      </ol>
+      <p class="ship">입금 확인 후 <b>당일 저녁~24시간 이내</b> PDF 분석지를 이메일로 발송해 드립니다.</p>
     </div>
     <div class="price-actions">
       <a class="btn kakao" href="https://open.kakao.com/o/scRHDi2i" target="_blank" rel="noopener">카카오 오픈채팅으로 문의하기</a>
@@ -572,7 +631,7 @@ footer a{font-weight:700;padding:8px 0;display:inline-block;min-height:36px}
       <a href="https://www.threads.com/@sajugeummaeg" target="_blank" rel="noopener">Threads @sajugeummaeg</a>
       <a href="https://open.kakao.com/o/scRHDi2i" target="_blank" rel="noopener">오픈카카오 문의</a>
     </div>
-    <p>사주금맥 · 강원특별자치도 원주시 무실동 · 연중무휴</p>
+    <p>사주금맥 · 강원특별자치도 원주시 무실동 · 당일 저녁~24시간 이내 이메일 발송</p>
     <p>이 페이지의 무료 맛보기는 생년월일시를 바탕으로 계산한 명리 풀이로, 미래를 확정하거나 결과를 보장하지 않으며 의료·법률·투자 등 중요한 결정을 대신하지 않습니다. 절기 경계에 가까운 출생은 본편 분석에서 정밀하게 다시 계산합니다.</p>
   </footer>
 </main>
