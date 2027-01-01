@@ -42,8 +42,15 @@ a{color:inherit}
 .nav{margin-left:auto;display:flex;gap:4px;align-items:center}
 .nav a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:10px 10px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
 .nav a:hover{color:var(--ink)}
-.nav a.cta{background:var(--navy);color:#f5e9c8;padding:10px 16px;border-radius:999px}
-@media(max-width:640px){.nav a:not(.cta){display:none}}
+.nav a.cta{background:var(--navy);color:#f5e9c8;padding:10px 16px;border-radius:999px;white-space:nowrap;flex:none}
+@media(max-width:640px){
+  .nav a:not(.cta){display:none}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:19px;gap:8px;min-width:0}
+  .brand img{width:40px;height:40px}
+  .brand small{font-size:9px;letter-spacing:.14em}
+  .nav a.cta{padding:9px 13px;font-size:13.5px;white-space:nowrap;flex:none}
+}
 
 /* 히어로 */
 .hero{margin-top:18px;border-radius:26px;overflow:hidden;position:relative;color:#f7efda;
@@ -207,6 +214,30 @@ section{margin-top:52px}
 .month-table td.sipseong{font-weight:800;white-space:nowrap}
 .month-table td.kw{color:var(--muted)}
 .month-table tr.now td{background:var(--chip)}
+/* 모바일: 열두 달 표를 2줄 카드형으로 (1글자 세로 꺾임 방지) */
+@media(max-width:760px){
+  .month-table,.month-table tbody{display:block;width:100%}
+  .month-table thead{display:none}
+  .month-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:3px 8px;
+    padding:11px 13px;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .month-table tr:last-child{margin-bottom:0}
+  .month-table td{padding:0;border:0;min-width:0;background:transparent}
+  .month-table td:nth-child(1){grid-column:1;grid-row:1;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .month-table td:nth-child(2){grid-column:2;grid-row:1;font-size:15px;overflow:hidden;text-overflow:ellipsis}
+  .month-table td:nth-child(3){grid-column:3;grid-row:1;justify-self:end;font-size:12px;font-weight:800;line-height:1.4;
+    color:var(--accent);background:var(--chip);border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .month-table td:nth-child(4){grid-column:1 / -1;grid-row:2;width:100%;min-width:0;margin-top:5px;
+    white-space:normal;word-break:keep-all;overflow-wrap:anywhere;color:var(--ink);font-size:13.5px;line-height:1.55}
+  .month-table tr.now td{background:transparent}
+}
+.won-table td{word-break:keep-all}
+@media(max-width:400px){
+  .won-table{font-size:12.5px}
+  .won-table th,.won-table td{padding:7px 4px}
+  .won-table .big{font-size:17px}
+  .won-table td.rowlab{font-size:11px}
+  .won-table .small{font-size:11px}
+}
 .sheet-note{font-size:12.5px;color:var(--muted);margin-top:10px}
 .report-cover{background:var(--navy);color:#f2e9d2;border-radius:18px;padding:24px 20px;text-align:center;margin-bottom:18px}
 .report-cover .rc-top{font-size:12px;letter-spacing:.34em;color:var(--gold2);font-weight:800}
@@ -322,6 +353,50 @@ section{margin-top:52px}
 footer{margin-top:44px;padding:26px 0 10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
 footer a{font-weight:700;padding:8px 0;display:inline-block;min-height:36px}
+
+/* 접었다 펼치는 안내 (내용은 그대로, 기본 화면만 짧게) */
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;
+  padding:16px 20px;min-height:52px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h2{font-family:"Noto Serif KR",serif;font-size:clamp(21px,4vw,27px);margin:0;font-weight:900;line-height:1.35}
+details.fold>summary .hint{color:var(--muted);font-size:13.5px;font-weight:600}
+details.fold>summary::after{content:"";width:9px;height:9px;margin-left:auto;flex:none;
+  border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s}
+details.fold[open]>summary::after{transform:rotate(-135deg)}
+details.fold>.fold-body{padding:0 20px 20px}
+details.fold-sub{border:1px solid var(--line);border-radius:14px;background:var(--bg);margin-top:4px}
+details.fold-sub>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 14px;min-height:46px;
+  font-size:14px;font-weight:800}
+details.fold-sub>summary::-webkit-details-marker{display:none}
+details.fold-sub>summary span{color:var(--muted);font-weight:600;font-size:12.5px;margin-left:auto}
+details.fold-sub>summary::after{content:"";width:8px;height:8px;flex:none;
+  border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s}
+details.fold-sub[open]>summary::after{transform:rotate(-135deg)}
+details.fold-sub>.toc{padding:0 14px 6px}
+@media(max-width:640px){
+  section{margin-top:38px}
+  .sec-head{margin-bottom:14px}
+  .final{margin-top:40px}
+  footer{margin-top:34px}
+  .apply-guide{padding:18px 16px}
+  details.fold>summary{padding:14px 16px}
+  details.fold>.fold-body{padding:0 14px 16px}
+  .toc li{flex-wrap:wrap;gap:2px 10px}
+  .toc li span{flex-basis:100%;margin-left:36px;text-align:left}
+}
+
+/* 오른쪽 아래 위/아래 스크롤 화살표 */
+.scroll-fab{position:fixed;right:12px;z-index:48;display:flex;flex-direction:column;gap:8px;
+  bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.scroll-fab .fab{width:44px;height:44px;border-radius:50%;padding:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(232,194,104,.7);background:rgba(28,26,62,.82);color:var(--gold2);
+  box-shadow:0 6px 18px rgba(28,26,62,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:opacity .2s,transform .15s}
+.scroll-fab .fab:active{transform:scale(.94)}
+.scroll-fab .fab.is-off{opacity:.35}
+@media(min-width:860px){.scroll-fab{right:22px;bottom:22px}}
 
 /* 모바일 하단 고정 CTA */
 .stickybar{display:none}
@@ -573,7 +648,10 @@ footer a{font-weight:700;padding:8px 0;display:inline-block;min-height:36px}
         <div class="sample-copy">
           <h3 id="sampleTitle"></h3>
           <p id="sampleDesc"></p>
-          <ul class="toc" id="tocList"></ul>
+          <details class="fold-sub" id="sampleTocFold">
+            <summary>전체 목차 보기<span>6개 장</span></summary>
+            <ul class="toc" id="tocList"></ul>
+          </details>
           <div class="btnrow" style="margin-top:20px">
             <a class="btn navy" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">당근 판매페이지에서 신청하기</a>
             <a class="btn line" href="https://open.kakao.com/o/scRHDi2i" target="_blank" rel="noopener">오픈카카오로 빠른 문의</a>
@@ -586,7 +664,9 @@ footer a{font-weight:700;padding:8px 0;display:inline-block;min-height:36px}
 
   <!-- 포함 / 대상 -->
   <section>
-    <div class="sec-head"><h2>이런 분께 권합니다</h2></div>
+    <details class="fold" id="forWhom">
+      <summary><h2>이런 분께 권합니다</h2><span class="hint">분석지에 담기는 것 · 이런 고민이 있다면</span></summary>
+      <div class="fold-body">
     <div class="two">
       <div class="box">
         <h3>분석지에 담기는 것</h3>
@@ -609,6 +689,8 @@ footer a{font-weight:700;padding:8px 0;display:inline-block;min-height:36px}
         </ul>
       </div>
     </div>
+      </div>
+    </details>
   </section>
 
   <!-- 최종 CTA -->
@@ -639,6 +721,11 @@ footer a{font-weight:700;padding:8px 0;display:inline-block;min-height:36px}
 <div class="stickybar">
   <a class="btn line" href="#taste" style="background:var(--surface)">무료 맛보기</a>
   <a class="btn gold" href="https://www.daangn.com/kr/local-profile/hkpe6iyv6pi4/?referrer=share" target="_blank" rel="noopener">당근 판매페이지</a>
+</div>
+
+<div class="scroll-fab" role="group" aria-label="페이지 위아래로 이동">
+  <button class="fab" type="button" id="fabTop" aria-label="맨 위로" title="맨 위로"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
+  <button class="fab" type="button" id="fabBottom" aria-label="맨 아래로" title="맨 아래로"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg></button>
 </div>
 
 <script>
@@ -955,7 +1042,7 @@ function renderAnalysis(opt){
     if(mScore>bestScore){ bestScore = mScore; bestMonth = STEMS[ms]+BRANCHES[mb]+"월"; }
     monthRows += '<tr><td style="white-space:nowrap">'+MONTH_PERIOD[k]+'</td>'+
       '<td class="ganji">'+STEMS_H[ms]+BRANCHES_H[mb]+' <span style="font-size:12px;color:var(--muted)">'+STEMS[ms]+BRANCHES[mb]+'월</span></td>'+
-      '<td class="sipseong">'+grade(mScore)+'</td><td class="kw">'+SIPSEONG_KW[sp.group]+'</td></tr>';
+      '<td class="sipseong" data-g="'+grade(mScore)+'">'+grade(mScore)+'</td><td class="kw">'+SIPSEONG_KW[sp.group]+'</td></tr>';
   }
 
   /* 재성이 앉은 자리 */
@@ -1139,6 +1226,28 @@ tabsEl.addEventListener("click", function(e){
   var b = e.target.closest("button"); if(b) showSample(parseInt(b.dataset.i,10));
 });
 showSample(0);
+
+/* 위/아래 스크롤 화살표 + 접힌 안내(데스크톱에서는 펼쳐 둠) */
+(function(){
+  var topBtn = document.getElementById("fabTop"), botBtn = document.getElementById("fabBottom");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function go(y){ window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); }
+  topBtn.addEventListener("click", function(){ go(0); });
+  botBtn.addEventListener("click", function(){ go(document.documentElement.scrollHeight); });
+  function upd(){
+    var y = window.scrollY || window.pageYOffset || 0;
+    var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    topBtn.classList.toggle("is-off", y < 24);
+    botBtn.classList.toggle("is-off", max - y < 24);
+  }
+  window.addEventListener("scroll", upd, { passive: true });
+  window.addEventListener("resize", upd);
+  upd();
+  if(window.matchMedia && window.matchMedia("(min-width: 761px)").matches){
+    document.getElementById("forWhom").open = true;
+    document.getElementById("sampleTocFold").open = true;
+  }
+})();
 </script>
 </body>
 </html>
