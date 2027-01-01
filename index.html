@@ -1231,9 +1231,32 @@ showSample(0);
 (function(){
   var topBtn = document.getElementById("fabTop"), botBtn = document.getElementById("fabBottom");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function go(y){ window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); }
-  topBtn.addEventListener("click", function(){ go(0); });
-  botBtn.addEventListener("click", function(){ go(document.documentElement.scrollHeight); });
+  var animId = 0;
+  function jump(y){
+    try { window.scrollTo({ top: y, behavior: "instant" }); } catch(e) { window.scrollTo(0, y); }
+  }
+  /* targetFn을 매 프레임 다시 계산해, 스크롤 중 페이지 높이가 변해도 끝(맨 아래/맨 위)까지 닿게 한다 */
+  function glide(targetFn, dur){
+    var id = ++animId, startY = window.scrollY || window.pageYOffset || 0;
+    if(reduce){ jump(targetFn()); return; }
+    var t0 = null;
+    function frame(ts){
+      if(id !== animId) return;
+      if(t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2;
+      jump(startY + (targetFn() - startY) * e);
+      if(p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  topBtn.addEventListener("click", function(){ glide(function(){ return 0; }, 420); });
+  botBtn.addEventListener("click", function(){
+    glide(function(){ return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }, 800);
+  });
+  ["wheel", "touchstart"].forEach(function(ev){
+    window.addEventListener(ev, function(){ animId++; }, { passive: true });
+  });
   function upd(){
     var y = window.scrollY || window.pageYOffset || 0;
     var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
